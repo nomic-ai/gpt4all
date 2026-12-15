@@ -84,3 +84,21 @@ The data included in the `references` are:
 - `page`: the page number the snippet is from (only available for PDF documents for now)
 
 - `title`: the title of the reference document (if available)
+
+## Using the API Server from Nodecode
+
+[Nodecode](https://nodecode.ai) is an open-source, MIT-licensed agent runtime that talks to any OpenAI-compatible endpoint, so it can use the GPT4All API server as its model.
+
+With the local API server enabled, add a provider to `~/.nodecode/config.jsonc`:
+
+```jsonc
+"providers": {
+  "gpt4all": {
+    "sdk": "openai-completions",
+    "base_url": "http://localhost:4891/v1",
+    "models": [{ "id": "Phi-3 Mini Instruct" }]
+  }
+}
+```
+
+The model id is the name the server reports at `GET http://localhost:4891/v1/models`. If you changed the port in `Settings` > `Application`, use it in `base_url` instead of `4891`.
